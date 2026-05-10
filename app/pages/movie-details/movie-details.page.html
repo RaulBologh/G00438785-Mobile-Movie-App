@@ -1,0 +1,82 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button aria-label="Home" (click)="goHome()">
+        <ion-icon slot="icon-only" name="home"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Movie Details</ion-title>
+    <ion-buttons slot="end">
+      <ion-button aria-label="Open favourites" (click)="openFavourites()">
+        <ion-icon slot="icon-only" name="heart"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
+
+  <ion-text color="danger" *ngIf="errorMessage">
+    <p>{{ errorMessage }}</p>
+  </ion-text>
+
+  <ng-container *ngIf="movie && !loading">
+    <h2>{{ movie.title }}</h2>
+
+    <ion-grid>
+      <ion-row>
+        <ion-col size="5" size-md="3">
+          <img
+            *ngIf="movie.poster_path; else noMoviePoster"
+            class="poster-image"
+            [src]="imagePath(movie.poster_path)"
+            [alt]="movie.title || 'Movie poster'" />
+          <ng-template #noMoviePoster>
+            <div class="no-image-box">No image</div>
+          </ng-template>
+        </ion-col>
+        <ion-col size="7" size-md="9">
+          <p>{{ movie.overview || 'No overview available.' }}</p>
+          <ion-button size="small" (click)="toggleFavourite()">
+            {{ isFavourite() ? 'Remove From Favourites' : 'Add To Favourites' }}
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <h3 class="page-heading">Cast</h3>
+    <ion-list *ngIf="cast.length > 0; else noCast">
+      <ion-item button detail="true" *ngFor="let person of cast" (click)="openPerson(person)">
+        <ion-thumbnail slot="start">
+          <img *ngIf="person.profile_path" [src]="imagePath(person.profile_path)" [alt]="person.name" />
+          <div *ngIf="!person.profile_path" class="thumb-no-image">No image</div>
+        </ion-thumbnail>
+        <ion-label>
+          <h2>{{ person.name }}</h2>
+          <p>{{ person.character }}</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+    <ng-template #noCast>
+      <p class="small-muted">No cast information available.</p>
+    </ng-template>
+
+    <h3 class="page-heading">Crew</h3>
+    <ion-list *ngIf="crew.length > 0; else noCrew">
+      <ion-item button detail="true" *ngFor="let person of crew" (click)="openPerson(person)">
+        <ion-thumbnail slot="start">
+          <img *ngIf="person.profile_path" [src]="imagePath(person.profile_path)" [alt]="person.name" />
+          <div *ngIf="!person.profile_path" class="thumb-no-image">No image</div>
+        </ion-thumbnail>
+        <ion-label>
+          <h2>{{ person.name }}</h2>
+          <p>{{ person.job }}</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+    <ng-template #noCrew>
+      <p class="small-muted">No crew information available.</p>
+    </ng-template>
+  </ng-container>
+</ion-content>

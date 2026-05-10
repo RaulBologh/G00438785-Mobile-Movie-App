@@ -1,0 +1,18 @@
+ion-thumbnail {
+  width: 70px;
+  height: 90px;
+  --border-radius: 6px;
+}
+
+.thumb-no-image {
+  width: 70px;
+  height: 90px;
+  font-size: 0.7rem;
+  color: #666;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: 6px;
+}

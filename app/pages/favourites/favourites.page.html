@@ -1,0 +1,43 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button aria-label="Home" (click)="goHome()">
+        <ion-icon slot="icon-only" name="home"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Favourite Movies</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-text *ngIf="favourites.length === 0" color="medium">
+    <p>No favourite movies yet.</p>
+  </ion-text>
+
+  <ion-card *ngFor="let movie of favourites">
+    <ion-grid>
+      <ion-row>
+        <ion-col size="5" size-md="3">
+          <img
+            *ngIf="movie.poster_path; else noPoster"
+            class="poster-image"
+            [src]="imagePath(movie.poster_path)"
+            [alt]="movie.title || 'Movie poster'" />
+          <ng-template #noPoster>
+            <div class="no-image-box">No image</div>
+          </ng-template>
+        </ion-col>
+        <ion-col size="7" size-md="9">
+          <ion-card-header>
+            <ion-card-title>{{ movie.title }}</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <p>{{ movie.overview || 'No overview available.' }}</p>
+            <ion-button size="small" (click)="openMovie(movie)">Details</ion-button>
+            <ion-button size="small" color="medium" fill="outline" (click)="remove(movie)">Remove</ion-button>
+          </ion-card-content>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-card>
+</ion-content>
