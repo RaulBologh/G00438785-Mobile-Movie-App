@@ -1,0 +1,22 @@
+.profile-image {
+  max-width: 180px;
+}
+
+ion-thumbnail {
+  width: 50px;
+  height: 70px;
+  --border-radius: 4px;
+}
+
+.thumb-no-image {
+  width: 50px;
+  height: 70px;
+  font-size: 0.65rem;
+  color: #666;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: 4px;
+}

@@ -1,0 +1,40 @@
+body {
+  background: var(--ion-background-color);
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+.poster-image,
+.profile-image {
+  width: 100%;
+  max-width: 180px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.no-image-box {
+  width: 140px;
+  height: 200px;
+  border: 1px solid #d5d5d5;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  background: #f7f7f7;
+  text-align: center;
+  padding: 8px;
+}
+
+.page-heading {
+  margin: 16px 0 8px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.small-muted {
+  color: var(--ion-color-medium);
+  font-size: 0.9rem;
+}

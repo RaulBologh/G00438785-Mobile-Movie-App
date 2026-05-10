@@ -1,0 +1,68 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button aria-label="Home" (click)="goHome()">
+        <ion-icon slot="icon-only" name="home"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Details</ion-title>
+    <ion-buttons slot="end">
+      <ion-button aria-label="Open favourites" (click)="openFavourites()">
+        <ion-icon slot="icon-only" name="heart"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
+
+  <ion-text color="danger" *ngIf="errorMessage">
+    <p>{{ errorMessage }}</p>
+  </ion-text>
+
+  <ng-container *ngIf="person && !loading">
+    <h2>{{ person.name }}</h2>
+
+    <ion-grid>
+      <ion-row>
+        <ion-col size="5" size-md="3">
+          <img
+            *ngIf="person.profile_path; else noProfileImage"
+            class="profile-image"
+            [src]="imagePath(person.profile_path)"
+            [alt]="person.name" />
+          <ng-template #noProfileImage>
+            <div class="no-image-box">No image</div>
+          </ng-template>
+        </ion-col>
+        <ion-col size="7" size-md="9">
+          <p *ngIf="person.birthday"><strong>DOB:</strong> {{ person.birthday }}</p>
+          <p *ngIf="person.deathday"><strong>DOD:</strong> {{ person.deathday }}</p>
+          <p *ngIf="person.place_of_birth"><strong>Place of birth:</strong> {{ person.place_of_birth }}</p>
+          <p *ngIf="hasAka()"><strong>AKA:</strong> {{ person.also_known_as?.join(', ') }}</p>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <h3 class="page-heading">Description</h3>
+    <p>{{ person.biography || 'No biography available.' }}</p>
+
+    <h3 class="page-heading">Other Movies</h3>
+    <ion-list *ngIf="movies.length > 0; else noMovies">
+      <ion-item button detail="true" *ngFor="let movie of movies" (click)="openMovie(movie)">
+        <ion-thumbnail slot="end">
+          <img *ngIf="movie.poster_path" [src]="imagePath(movie.poster_path, 'w185')" [alt]="movie.title" />
+          <div *ngIf="!movie.poster_path" class="thumb-no-image">No image</div>
+        </ion-thumbnail>
+        <ion-label>
+          <h2>{{ movie.title }}</h2>
+          <p *ngIf="movie.release_date">{{ movie.release_date }}</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+    <ng-template #noMovies>
+      <p class="small-muted">No other movies available.</p>
+    </ng-template>
+  </ng-container>
+</ion-content>
